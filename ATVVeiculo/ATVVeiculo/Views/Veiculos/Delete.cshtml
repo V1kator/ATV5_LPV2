@@ -1,0 +1,52 @@
+@model ATVVeiculo.Models.VeiculoViewModel
+
+@{
+    ViewBag.Title = "Excluir Veículo";
+}
+
+<h2>Excluir Veículo</h2>
+
+<div class="alert alert-warning">
+    Tem certeza que deseja excluir este veículo?
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Placa</dt>
+            <dd class="col-sm-9">@Model.Placa</dd>
+
+            <dt class="col-sm-3">Renavam</dt>
+            <dd class="col-sm-9">@Model.Renavam</dd>
+
+            <dt class="col-sm-3">Chassi</dt>
+            <dd class="col-sm-9">@Model.Chassi</dd>
+
+            <dt class="col-sm-3">Ano Fabricação</dt>
+            <dd class="col-sm-9">@Model.AnoFabricacao</dd>
+
+            <dt class="col-sm-3">Ano Modelo</dt>
+            <dd class="col-sm-9">@Model.AnoModelo</dd>
+
+            <dt class="col-sm-3">Combustível</dt>
+            <dd class="col-sm-9">@Model.TipoCombustivel</dd>
+
+            <dt class="col-sm-3">Valor Seguro</dt>
+            <dd class="col-sm-9">
+                @(Model.ValorSeguro.HasValue ? Model.ValorSeguro.Value.ToString("C") : "-")
+            </dd>
+
+            <dt class="col-sm-3">Proprietário</dt>
+            <dd class="col-sm-9">@Model.NomeProprietario</dd>
+        </dl>
+    </div>
+</div>
+
+@using (Html.BeginForm("DeleteConfirmed", "Veiculos", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Placa)
+
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a href="@Url.Action("Index", "Veiculos")" class="btn btn-secondary">Cancelar</a>
+}

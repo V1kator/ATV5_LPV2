@@ -1,0 +1,79 @@
+@model ATVVeiculo.Models.VeiculoViewModel
+
+@{
+    ViewBag.Title = "Editar Veículo";
+}
+
+<h2>Editar Veículo</h2>
+
+<!-- Mensagens de erro gerais -->
+@if (TempData["Erros"] != null)
+{
+    <div class="alert alert-danger">
+        @Html.Raw(TempData["Erros"])
+    </div>
+}
+
+@using (Html.BeginForm("Edit", "Veiculos", FormMethod.Post, new { @class = "needs-validation" }))
+{
+    @Html.AntiForgeryToken()
+
+    <!-- Placa (chave) -->
+    @Html.HiddenFor(m => m.Placa)
+    <!-- envia a placa no POST -->
+    <div class="mb-3">
+        <label class="form-label">Placa</label>
+        <input type="text" class="form-control" value="@Model.Placa" readonly/>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Renavam, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Renavam, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Renavam, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Chassi, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Chassi, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Chassi, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.AnoFabricacao, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.AnoFabricacao, new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.AnoFabricacao, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.AnoModelo, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.AnoModelo, new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.AnoModelo, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.TipoCombustivel, new { @class = "form-label" })
+        @Html.DropDownListFor(
+            m => m.TipoCombustivel,
+            new SelectList(Enum.GetValues(typeof(ATVVeiculo.Models.TipoCombustivel)), Model.TipoCombustivel),
+            new { @class = "form-select" }
+        )
+        @Html.ValidationMessageFor(m => m.TipoCombustivel, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ValorSeguro, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.ValorSeguro, new { @class = "form-control", type = "number", step = "0.01" })
+        @Html.ValidationMessageFor(m => m.ValorSeguro, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.NomeProprietario, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.NomeProprietario, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.NomeProprietario, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="@Url.Action("Index", "Veiculos")" class="btn btn-secondary">Cancelar</a>
+}
+

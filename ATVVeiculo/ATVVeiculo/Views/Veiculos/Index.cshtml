@@ -1,0 +1,60 @@
+@model IEnumerable<ATVVeiculo.Models.VeiculoViewModel>
+
+@{
+    ViewBag.Title = "Veículos Cadastrados";
+}
+
+<h2>Veículos Cadastrados</h2>
+
+<p>
+    @Html.ActionLink("Novo Cadastro", "Create", "Veiculos", null, new { @class = "btn btn-success mb-3" })
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nenhum veículo cadastrado até o momento.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Placa)</th>
+            <th>@Html.DisplayNameFor(m => m.Renavam)</th>
+            <th>@Html.DisplayNameFor(m => m.Chassi)</th>
+            <th>@Html.DisplayNameFor(m => m.AnoFabricacao)</th>
+            <th>@Html.DisplayNameFor(m => m.AnoModelo)</th>
+            <th>@Html.DisplayNameFor(m => m.TipoCombustivel)</th>
+            <th>@Html.DisplayNameFor(m => m.ValorSeguro)</th>
+            <th>@Html.DisplayNameFor(m => m.NomeProprietario)</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(m => item.Placa)</td>
+                <td>@Html.DisplayFor(m => item.Renavam)</td>
+                <td>@Html.DisplayFor(m => item.Chassi)</td>
+                <td>@Html.DisplayFor(m => item.AnoFabricacao)</td>
+                <td>@Html.DisplayFor(m => item.AnoModelo)</td>
+                <td>@Html.DisplayFor(m => item.TipoCombustivel)</td>
+                <td>
+                    @(item.ValorSeguro.HasValue
+                        ? item.ValorSeguro.Value.ToString("C")
+                        : "-")
+                </td>
+                <td>@Html.DisplayFor(m => item.NomeProprietario)</td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { placa = item.Placa }, new { @class = "btn btn-warning btn-sm me-1" })
+                    @Html.ActionLink("Excluir", "Delete", new { placa = item.Placa }, new { @class = "btn btn-danger btn-sm" })
+
+                </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

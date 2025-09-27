@@ -1,0 +1,67 @@
+@model ATVVeiculo.Models.VeiculoViewModel
+
+@{
+    ViewBag.Title = "Cadastro de Veículo";
+}
+
+<h2>Cadastro de Veículo</h2>
+
+@using (Html.BeginForm("Create", "Veiculos", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Placa, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Placa, new { @class = "form-control", placeholder = "Ex: ABC1D23" })
+        @Html.ValidationMessageFor(m => m.Placa, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Renavam, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Renavam, new { @class = "form-control", placeholder = "11 dígitos" })
+        @Html.ValidationMessageFor(m => m.Renavam, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Chassi, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Chassi, new { @class = "form-control", placeholder = "17 caracteres" })
+        @Html.ValidationMessageFor(m => m.Chassi, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.AnoFabricacao, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.AnoFabricacao, new { @class = "form-control", type = "number", min = "1980" })
+            @Html.ValidationMessageFor(m => m.AnoFabricacao, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.AnoModelo, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.AnoModelo, new { @class = "form-control", type = "number", min = "1980" })
+            @Html.ValidationMessageFor(m => m.AnoModelo, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.TipoCombustivel, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.TipoCombustivel,
+            new SelectList(Enum.GetValues(typeof(ATVVeiculo.Models.TipoCombustivel))),
+            "Selecione...",
+            new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.TipoCombustivel, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ValorSeguro, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.ValorSeguro, new { @class = "form-control", type = "number", step = "0.01", min = "500", placeholder = "Ex: 1500,00" })
+        @Html.ValidationMessageFor(m => m.ValorSeguro, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.NomeProprietario, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.NomeProprietario, new { @class = "form-control", placeholder = "Nome completo" })
+        @Html.ValidationMessageFor(m => m.NomeProprietario, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+    <a href="@Url.Action("Index", "Veiculos")" class="btn btn-secondary">Voltar</a>
+}
